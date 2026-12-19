@@ -1,14 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const WHATSAPP_NUMBER =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "6285775355771";
 
-// ⚠️ ISI DI SINI: daftar tanggal yang sudah penuh (format "YYYY-MM-DD").
-// Contoh: ["2027-01-10", "2027-01-17"]
-// Selama masih kosong, semua tanggal tampil "tersedia" — pastikan diperbarui
-// setiap ada booking baru.
-const BOOKED_DATES = [];
+const API_URL = "/api/availability";
+
+// Mode admin untuk klien: buka  /?admin=1  lalu masukkan password.
+const IS_ADMIN =
+  typeof window !== "undefined" &&
+  new URLSearchParams(window.location.search).has("admin");
 
 const MONTHS = [
   "Januari", "Februari", "Maret", "April", "Mei", "Juni",
@@ -28,6 +29,19 @@ export default function AvailabilityCalendar() {
     month: today.getMonth(),
   });
   const [picked, setPicked] = useState("");
+  const [booked, setBooked] = useState([]);
+
+  // state khusus admin
+  const [password, setPassword] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [adminMsg, setAdminMsg] = useState("");
+
+  useEffect(() => {
+    fetch(API_URL)
+      .then((r) => r.json())
+      .then((d) => Array.isArray(d.dates) && setBooked(d.dates))
+      .catch(() => {});
+  }, []);
 
   const firstDay = new Date(view.year, view.month, 1);
   const offset = (firstDay.getDay() + 6) % 7; // Senin = 0
@@ -46,6 +60,37 @@ export default function AvailabilityCalendar() {
       const d = new Date(v.year, v.month + delta, 1);
       return { year: d.getFullYear(), month: d.getMonth() };
     });
+
+  const handleDay = (key) => {
+    if (IS_ADMIN) {
+      setBooked((prev) =>
+        prev.includes(key) ? prev.filter((x) => x !== key) : [...prev, key]
+      );
+      setAdminMsg("Ada perubahan, jangan lupa klik Simpan.");
+      return;
+    }
+    setPicked(key);
+  };
+
+  const save = async () => {
+    setSaving(true);
+    setAdminMsg("");
+    try {
+      const r = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password, dates: booked }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || "Gagal menyimpan");
+      setBooked(d.dates);
+      setAdminMsg("Tersimpan ✓");
+    } catch (e) {
+      setAdminMsg(e.message);
+    } finally {
+      setSaving(false);
+    }
+  };
 
   const pickedLabel = picked
     ? new Date(picked + "T00:00:00").toLocaleDateString("id-ID", {
@@ -95,21 +140,22 @@ export default function AvailabilityCalendar() {
               if (day === null) return <span key={`e${i}`} />;
               const key = toKey(view.year, view.month, day);
               const past = key < todayKey;
-              const booked = BOOKED_DATES.includes(key);
-              const disabled = past || booked;
+              const isBooked = booked.includes(key);
+              // Pengunjung tidak bisa klik tanggal penuh; admin bisa.
+              const disabled = past || (isBooked && !IS_ADMIN);
               return (
                 <button
                   key={key}
                   type="button"
                   disabled={disabled}
                   aria-pressed={picked === key}
-                  title={booked ? "Sudah penuh" : undefined}
+                  title={isBooked ? "Sudah penuh" : undefined}
                   className={[
                     "ac-day",
-                    booked ? "is-booked" : "",
+                    isBooked ? "is-booked" : "",
                     picked === key ? "is-picked" : "",
                   ].join(" ")}
-                  onClick={() => setPicked(key)}
+                  onClick={() => handleDay(key)}
                 >
                   {day}
                 </button>
@@ -122,7 +168,7 @@ export default function AvailabilityCalendar() {
             <span><i className="ac-dot is-booked" /> Penuh</span>
           </div>
 
-          {picked && (
+          {!IS_ADMIN && picked && (
             <a
               className="ac-cta"
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`}
@@ -132,9 +178,27 @@ export default function AvailabilityCalendar() {
               Cek {pickedLabel} via WhatsApp
             </a>
           )}
-          <p className="ac-note">
-            Tanggal yang belum ditandai penuh tetap perlu dikonfirmasi via WhatsApp.
-          </p>
+
+          {IS_ADMIN ? (
+            <div className="ac-admin">
+              <strong>Mode Admin</strong>
+              <p>Klik tanggal untuk menandai Penuh / Tersedia, lalu klik Simpan.</p>
+              <input
+                type="password"
+                placeholder="Password admin"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <button type="button" onClick={save} disabled={saving || !password}>
+                {saving ? "Menyimpan..." : "Simpan"}
+              </button>
+              {adminMsg && <span className="ac-admin-msg">{adminMsg}</span>}
+            </div>
+          ) : (
+            <p className="ac-note">
+              Tanggal yang belum ditandai penuh tetap perlu dikonfirmasi via WhatsApp.
+            </p>
+          )}
         </div>
       </div>
     </section>
