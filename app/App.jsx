@@ -22,6 +22,7 @@ const Showreel = lazy(() => import("./components/Showreel"));
 const FloatingWhatsApp = lazy(() => import("./components/FloatingWhatsApp"));
 const InstagramPreview = lazy(() => import("./components/InstagramPreview"));
 const AIAssistant = lazy(() => import("./components/AIAssistant"));
+const AvailabilityCalendar = lazy(() => import("./components/AvailabilityCalendar"));
 
 // Pages (Di-load secara Lazy)
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
@@ -38,6 +39,7 @@ function Home({ setIsPreviewOpen }) {
         <About />
         <InstagramPreview />
         <AIAssistant />
+        <AvailabilityCalendar />
         <Contact />
         <FloatingWhatsApp />
       </Suspense>
