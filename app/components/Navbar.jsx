@@ -209,15 +209,30 @@ export default function Navbar({ isPreviewOpen = false }) {
     };
   }, [menuOpen, isPreviewOpen]);
 
+    const handleBrandMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    e.currentTarget.style.setProperty("--rx", `${x * 28}deg`);
+    e.currentTarget.style.setProperty("--ry", `${-y * 28}deg`);
+  };
+
+  const handleBrandLeave = (e) => {
+    e.currentTarget.style.setProperty("--rx", "0deg");
+    e.currentTarget.style.setProperty("--ry", "0deg");
+  };
+
   return (
     <header className={`navbar ${isPreviewOpen || isHidden ? "is-hidden" : ""}`}>
       <div className="container navbar__inner">
         <button
           type="button"
-          className="navbar__brand logo navbar__brand-btn"
+          className="navbar__brand logo navbar__brand-btn logo-3d"
           onClick={() => handleNavClick("home")}
+          onMouseMove={handleBrandMove}
+          onMouseLeave={handleBrandLeave}
         >
-          dikadoki
+          <span className="logo-3d__text">dikadoki</span>
         </button>
 
         <nav className="navbar__desktop">
