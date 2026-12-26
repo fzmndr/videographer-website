@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { staggerWrap, itemVariants, viewportDefault } from "../lib/motion";
 
 // PERBAIKAN: Gunakan nomor cadangan jika sistem .env gagal dimuat
-const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "6285775355771";
+const WHATSAPP_NUMBER = "6285775355771";
 
 export default function Footer() {
   return (

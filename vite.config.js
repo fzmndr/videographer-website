@@ -11,6 +11,9 @@ export default defineConfig({
       targets: ['defaults', 'not IE 11'],
     }),
   ],
+  define: {
+    'process.env': {},
+  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './app'),
