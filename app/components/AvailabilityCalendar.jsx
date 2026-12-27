@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const WHATSAPP_NUMBER =
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "6285775355771";
-
 const API_URL = "/api/availability";
 
 // Mode admin untuk klien: buka  /?admin=1  lalu masukkan password.
@@ -12,10 +9,10 @@ const IS_ADMIN =
   new URLSearchParams(window.location.search).has("admin");
 
 const MONTHS = [
-  "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-  "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
 ];
-const DAYS = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 const pad = (n) => String(n).padStart(2, "0");
 const toKey = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
@@ -66,7 +63,7 @@ export default function AvailabilityCalendar({ onPick }) {
       setBooked((prev) =>
         prev.includes(key) ? prev.filter((x) => x !== key) : [...prev, key]
       );
-      setAdminMsg("Ada perubahan, jangan lupa klik Simpan.");
+      setAdminMsg("You have unsaved changes. Click Save.");
       return;
     }
     setPicked(key);
@@ -82,9 +79,9 @@ export default function AvailabilityCalendar({ onPick }) {
         body: JSON.stringify({ password, dates: booked }),
       });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(d.error || "Gagal menyimpan");
+      if (!r.ok) throw new Error(d.error || "Failed to save");
       setBooked(d.dates);
-      setAdminMsg("Tersimpan ✓");
+      setAdminMsg("Saved ✓");
     } catch (e) {
       setAdminMsg(e.message);
     } finally {
@@ -93,33 +90,33 @@ export default function AvailabilityCalendar({ onPick }) {
   };
 
   const pickedLabel = picked
-    ? new Date(picked + "T00:00:00").toLocaleDateString("id-ID", {
+    ? new Date(picked + "T00:00:00").toLocaleDateString("en-GB", {
         weekday: "long",
         day: "numeric",
         month: "long",
         year: "numeric",
       })
     : "";
-    useEffect(() => {
+
+  // Kirim tanggal terpilih ke Quote Builder
+  useEffect(() => {
     onPick?.(pickedLabel);
   }, [pickedLabel, onPick]);
-
-  const message = `Halo Dika Doki, saya ingin cek ketersediaan tanggal ${pickedLabel}. Mohon info paket dan ketersediaannya ya.`;
 
   return (
     <section className="ac-section" id="availability">
       <div className="container ac-container">
         <div className="ac-header">
-          <span className="section-label">Ketersediaan</span>
-          <h2>Cek Tanggal Acaramu</h2>
-          <p>Pilih tanggal, lalu konfirmasi langsung lewat WhatsApp.</p>
+          <span className="section-label">Availability</span>
+          <h2>Check Your Event Date</h2>
+          <p>Pick a date, then build your package.</p>
         </div>
 
         <div className="ac-card">
           <div className="ac-nav">
             <button
               type="button"
-              aria-label="Bulan sebelumnya"
+              aria-label="Previous month"
               disabled={isCurrentMonth}
               onClick={() => shift(-1)}
             >
@@ -128,7 +125,7 @@ export default function AvailabilityCalendar({ onPick }) {
             <strong>
               {MONTHS[view.month]} {view.year}
             </strong>
-            <button type="button" aria-label="Bulan berikutnya" onClick={() => shift(1)}>
+            <button type="button" aria-label="Next month" onClick={() => shift(1)}>
               <ChevronRight size={18} />
             </button>
           </div>
@@ -152,7 +149,7 @@ export default function AvailabilityCalendar({ onPick }) {
                   type="button"
                   disabled={disabled}
                   aria-pressed={picked === key}
-                  title={isBooked ? "Sudah penuh" : undefined}
+                  title={isBooked ? "Fully booked" : undefined}
                   className={[
                     "ac-day",
                     isBooked ? "is-booked" : "",
@@ -167,34 +164,34 @@ export default function AvailabilityCalendar({ onPick }) {
           </div>
 
           <div className="ac-legend">
-            <span><i className="ac-dot" /> Tersedia</span>
-            <span><i className="ac-dot is-booked" /> Penuh</span>
+            <span><i className="ac-dot" /> Available</span>
+            <span><i className="ac-dot is-booked" /> Booked</span>
           </div>
 
           {!IS_ADMIN && picked && (
             <a className="ac-cta" href="#quote">
-              Lanjut pilih paket
+              Continue to packages
             </a>
           )}
 
           {IS_ADMIN ? (
             <div className="ac-admin">
-              <strong>Mode Admin</strong>
-              <p>Klik tanggal untuk menandai Penuh / Tersedia, lalu klik Simpan.</p>
+              <strong>Admin Mode</strong>
+              <p>Click a date to mark it Booked / Available, then click Save.</p>
               <input
                 type="password"
-                placeholder="Password admin"
+                placeholder="Admin password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
               <button type="button" onClick={save} disabled={saving || !password}>
-                {saving ? "Menyimpan..." : "Simpan"}
+                {saving ? "Saving..." : "Save"}
               </button>
               {adminMsg && <span className="ac-admin-msg">{adminMsg}</span>}
             </div>
           ) : (
             <p className="ac-note">
-              Tanggal yang belum ditandai penuh tetap perlu dikonfirmasi via WhatsApp.
+              Dates not marked as booked still need to be confirmed on WhatsApp.
             </p>
           )}
         </div>
