@@ -20,7 +20,7 @@ const DAYS = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
 const pad = (n) => String(n).padStart(2, "0");
 const toKey = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
 
-export default function AvailabilityCalendar() {
+export default function AvailabilityCalendar({ onPick }) {
   const today = new Date();
   const todayKey = toKey(today.getFullYear(), today.getMonth(), today.getDate());
 
@@ -100,6 +100,9 @@ export default function AvailabilityCalendar() {
         year: "numeric",
       })
     : "";
+    useEffect(() => {
+    onPick?.(pickedLabel);
+  }, [pickedLabel, onPick]);
 
   const message = `Halo Dika Doki, saya ingin cek ketersediaan tanggal ${pickedLabel}. Mohon info paket dan ketersediaannya ya.`;
 
@@ -169,13 +172,8 @@ export default function AvailabilityCalendar() {
           </div>
 
           {!IS_ADMIN && picked && (
-            <a
-              className="ac-cta"
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Cek {pickedLabel} via WhatsApp
+            <a className="ac-cta" href="#quote">
+              Lanjut pilih paket
             </a>
           )}
 

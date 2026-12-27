@@ -21,25 +21,26 @@ const Contact = lazy(() => import("./components/Contact"));
 const Showreel = lazy(() => import("./components/Showreel"));
 const FloatingWhatsApp = lazy(() => import("./components/FloatingWhatsApp"));
 const InstagramPreview = lazy(() => import("./components/InstagramPreview"));
-const AIAssistant = lazy(() => import("./components/AIAssistant"));
+const QuoteBuilder = lazy(() => import("./components/QuoteBuilder"));
 const AvailabilityCalendar = lazy(() => import("./components/AvailabilityCalendar"));
 
 // Pages (Di-load secara Lazy)
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
 
 function Home({ setIsPreviewOpen }) {
+  const [date, setDate] = useState("");
+
   return (
     <PageTransition>
       <Hero />
-      
-      {/* Bungkus komponen bawah dengan Suspense */}
+
       <Suspense fallback={null}>
         <Works setIsPreviewOpen={setIsPreviewOpen} />
         <Showreel />
         <About />
         <InstagramPreview />
-        <AIAssistant />
-        <AvailabilityCalendar />
+        <AvailabilityCalendar onPick={setDate} />
+        <QuoteBuilder date={date} />
         <Contact />
         <FloatingWhatsApp />
       </Suspense>
