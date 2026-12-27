@@ -1,11 +1,20 @@
+
 import { motion } from "framer-motion";
-import { staggerWrap, itemVariants, viewportDefault } from "../lib/motion";
+import {
+  staggerWrap,
+  itemVariants,
+  viewportDefault,
+} from "../lib/motion";
 
 const WHATSAPP_NUMBER = "6285775355771";
 
 export default function Contact() {
   return (
-    <section id="contact" className="section" aria-labelledby="contact-title">
+    <section
+      id="contact"
+      className="section"
+      aria-labelledby="contact-title"
+    >
       <div className="container">
         <motion.div
           className="contact contact--premium"
@@ -14,7 +23,10 @@ export default function Contact() {
           whileInView="show"
           viewport={viewportDefault}
         >
-          <motion.div className="contact__intro" variants={itemVariants}>
+          <motion.div
+            className="contact__intro"
+            variants={itemVariants}
+          >
             <p className="contact__eyebrow">Contact</p>
 
             <h2 id="contact-title" className="contact__title">
@@ -31,36 +43,39 @@ export default function Contact() {
               <a
                 href="mailto:dikadokipersonal@gmail.com"
                 className="contact__quick-link"
-                aria-label="Kirim email ke Dika Doki"
               >
                 dikadokipersonal@gmail.com
               </a>
 
               <a
                 href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                  "Halo Dika Doki, saya ingin bertanya tentang layanan videografi."
+                  "Hello Dika Doki, I would like to inquire about your videography services."
                 )}`}
                 className="contact__quick-link"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Chat Dika Doki via WhatsApp"
               >
                 WhatsApp
               </a>
             </div>
           </motion.div>
 
-          <motion.div className="contact__card" variants={itemVariants}>
-            <p className="contact__form-eyebrow">Cara booking</p>
+          <motion.div
+            className="contact__card"
+            variants={itemVariants}
+          >
+            <p className="contact__form-eyebrow">
+              Booking Process
+            </p>
 
             <ol style={{ paddingLeft: 20, lineHeight: 2 }}>
-              <li>Pilih tanggal acara di kalender.</li>
-              <li>Susun paket sesuai kebutuhanmu.</li>
-              <li>Kirim lewat WhatsApp untuk konfirmasi.</li>
+              <li>Select your event date on the calendar.</li>
+              <li>Customize your package based on your needs.</li>
+              <li>Send your request via WhatsApp for confirmation.</li>
             </ol>
 
             <a href="#availability" className="btn btn--primary">
-              Cek tanggal
+              Check Availability
             </a>
           </motion.div>
         </motion.div>
