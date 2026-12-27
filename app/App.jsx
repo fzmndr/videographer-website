@@ -79,7 +79,7 @@ function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 1300);
+    }, 300);
 
     return () => clearTimeout(timer);
   }, []);
