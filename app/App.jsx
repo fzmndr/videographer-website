@@ -93,8 +93,9 @@ function App() {
       <CustomCursor />
       <Navbar isPreviewOpen={isPreviewOpen} />
 
-      <AnimatePresence mode="wait">
-        <Routes location={location} key={location.pathname}>
+      <main style={{ minHeight: "100vh" }}>
+        <AnimatePresence mode="wait">
+          <Routes location={location} key={location.pathname}>
           <Route
             path="/"
             element={<Home setIsPreviewOpen={setIsPreviewOpen} />}
@@ -111,7 +112,8 @@ function App() {
           />
         </Routes>
       </AnimatePresence>
-
+      </main>
+      
       <Footer />
       <Analytics />
     </>
