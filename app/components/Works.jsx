@@ -19,7 +19,7 @@ export default function Works({ setIsPreviewOpen = () => {} }) {
   
   // State baru untuk menghandle video mana yang sedang diputar di dalam modal (utama atau sub-video)
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
-
+  const [isMuted, setIsMuted] = useState(true);
   const videoRefs = useRef({});
   const reduceMotion = useReducedMotion();
 
@@ -236,6 +236,7 @@ export default function Works({ setIsPreviewOpen = () => {} }) {
                     src={item.image || item.img}
                     alt={item.title}
                     className="work-img"
+                    loading="lazy"
                   />
 
                   <video
@@ -247,7 +248,7 @@ export default function Works({ setIsPreviewOpen = () => {} }) {
                     muted
                     loop
                     playsInline
-                    preload="metadata"
+                    preload="none"
                   />
                   
                   {/* Indikator visual jika ini adalah album/series yang memiliki subVideos */}
@@ -413,6 +414,13 @@ export default function Works({ setIsPreviewOpen = () => {} }) {
                   </div>
 
                   <div className="work-preview__actions">
+                    <button
+                      type="button"
+                      className="btn btn--primary"
+                      onClick={() => setIsMuted((m) => !m)}
+                    >
+                      {isMuted ? "🔇 Nyalakan Suara" : "🔊 Matikan Suara"}
+                    </button>
                     <Link
                       to={`/project/${selectedWork.slug}`}
                       className="btn btn--primary"

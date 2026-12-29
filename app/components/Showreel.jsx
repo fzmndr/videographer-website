@@ -91,7 +91,8 @@ export default function Showreel() {
             className="showreel__video"
             loop
             playsInline
-            preload="metadata"
+            preload="none"
+            poster="/images/showreel-poster.jpg"
           >
             <source src="/videos/showreel.mp4" type="video/mp4" />
             Browser Anda belum mendukung video HTML5.

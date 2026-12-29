@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import LazyVideo from "./LazyVideo";
 
 const featuredProject = {
   title: "Elegant Ceremony",
@@ -49,13 +50,10 @@ export default function FeaturedProject() {
             className="featured-project__media"
             aria-label={`View ${featuredProject.title}`}
           >
-            <video
-              src= "/videos/featured.mp4"
+            <LazyVideo
+              src="/videos/featured.mp4"
+              poster={featuredProject.image}
               className="featured-project__image"
-              autoPlay
-              muted
-              loop
-              playsInline
             />
           </Link>
         </motion.div>

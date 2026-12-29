@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { easing } from "../lib/motion";
 import { useState, useEffect } from "react";
-import LoadingScreen from "./LoadingScreen";
+
 
 const WHATSAPP_NUMBER = "6285775355771";
 const WHATSAPP_TEXT =
@@ -13,7 +13,7 @@ export default function Hero() {
   )}`;
 
   const [activeVideo, setActiveVideo] = useState(null);
-  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+  
 
   // --- SETUP EFEK PARALLAX ---
   // Membaca posisi scroll halaman
@@ -48,8 +48,6 @@ export default function Hero() {
 
   return (
     <>
-      <LoadingScreen isLoading={!isVideoLoaded} />
-
       <section id="home" className="hero" aria-labelledby="hero-title" style={{ overflow: "hidden" }}>
         {/* Menerapkan efek Parallax pada Background */}
         <motion.div
@@ -67,11 +65,10 @@ export default function Hero() {
               muted
               loop
               playsInline
-              preload="auto"
+              preload="metadata"
               poster={activeVideo.poster}
               aria-hidden="true"
               style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              onCanPlayThrough={() => setIsVideoLoaded(true)}
             >
               <source src={activeVideo.webm} type="video/webm" />
               <source src={activeVideo.mp4} type="video/mp4" />
@@ -89,7 +86,7 @@ export default function Hero() {
           <div className="hero__inner">
             <motion.p
               className="hero__eyebrow"
-              initial={{ opacity: 0, y: 18 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: easing }}
             >

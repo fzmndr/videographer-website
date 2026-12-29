@@ -44,7 +44,7 @@ export default function InstagramPreview() {
               rel="noopener noreferrer"
               aria-label={`Lihat ${post.title} di Instagram`}
             >
-              <img src={post.image} alt={post.title} />
+              <img src={post.image} alt={post.title} width="800" height="800" loading="lazy" />
               <span>{post.title}</span>
             </a>
           ))}
