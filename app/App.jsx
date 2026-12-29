@@ -12,7 +12,6 @@ import Hero from "./components/Hero";
 import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
 import PageTransition from "./components/PageTransition";
-import LoadingScreen from "./components/LoadingScreen";
 
 // Komponen Bawah (Di-load secara Lazy / ditunda agar ringan)
 const Works = lazy(() => import("./components/Works"));
@@ -50,7 +49,6 @@ function Home({ setIsPreviewOpen }) {
 
 function App() {
   const location = useLocation();
-  const [isLoading, setIsLoading] = useState(true);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
   // Smooth Scroll Initialization (Lenis)
@@ -75,15 +73,6 @@ function App() {
     };
   }, []);
 
-  // Fake Loading Timer
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 300);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   // Handling Scroll to Section on Route Change
   useEffect(() => {
     if (location.pathname === "/" && location.state?.scrollTo) {
@@ -99,42 +88,33 @@ function App() {
     }
   }, [location]);
 
-  return (
-    <AnimatePresence mode="wait">
-      {isLoading ? (
-        <LoadingScreen key="loading" isLoading={isLoading} />
-      ) : (
-        <>
-          {/* Global UI Components */}
-          <CustomCursor />
-          <Navbar isPreviewOpen={isPreviewOpen} />
+    return (
+    <>
+      <CustomCursor />
+      <Navbar isPreviewOpen={isPreviewOpen} />
 
-          <AnimatePresence mode="wait">
-            <Routes location={location} key={location.pathname}>
-              <Route
-                path="/"
-                element={<Home setIsPreviewOpen={setIsPreviewOpen} />}
-              />
-              <Route
-                path="/project/:slug"
-                element={
-                  <PageTransition>
-                    <Suspense fallback={null}>
-                      <ProjectDetail />
-                    </Suspense>
-                  </PageTransition>
-                }
-              />
-            </Routes>
-          </AnimatePresence>
+      <AnimatePresence mode="wait">
+        <Routes location={location} key={location.pathname}>
+          <Route
+            path="/"
+            element={<Home setIsPreviewOpen={setIsPreviewOpen} />}
+          />
+          <Route
+            path="/project/:slug"
+            element={
+              <PageTransition>
+                <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
+                  <ProjectDetail />
+                </Suspense>
+              </PageTransition>
+            }
+          />
+        </Routes>
+      </AnimatePresence>
 
-          <Footer />
-
-          {/* Vercel Analytics Tracker */}
-          <Analytics />
-        </>
-      )}
-    </AnimatePresence>
+      <Footer />
+      <Analytics />
+    </>
   );
 }
 
