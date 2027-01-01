@@ -182,4 +182,14 @@ export const worksData = [
       "/videos/motorsport3.mp4"
     ]
   },
+  {
+    id: 13,
+    title: "Sarah Tumiwa x VIVO",
+    slug: "Sarah Tumiwa x VIVO",
+    category: "Brand",
+    image: "/images/sarah x vivo.jpg",
+    video: "/videos/SARAH TUMIWA X VIVO.mp4",
+    description:
+      "A visual campaign exploring the intersection of technology, lifestyle, and personal expression. Featuring Sarah Tumiwa, this project captures the essence of Vivo through a series of refined visuals, blending contemporary aesthetics with authentic moments and cinematic storytelling.",
+  },
 ];
