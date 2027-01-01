@@ -362,7 +362,7 @@ export default function Works({ setIsPreviewOpen = () => {} }) {
                   key={`main-${currentVideoSrc}`}
                   src={currentVideoSrc}
                   autoPlay
-                  muted={isMuted}
+                  muted
                   loop={currentMediaList.length === 1}
                   onEnded={() =>
                     setActiveMediaIndex((i) => (i + 1) % currentMediaList.length)
@@ -415,13 +415,6 @@ export default function Works({ setIsPreviewOpen = () => {} }) {
                   </div>
 
                   <div className="work-preview__actions">
-                    <button
-                      type="button"
-                      className="btn btn--primary"
-                      onClick={() => setIsMuted((m) => !m)}
-                    >
-                      {isMuted ? "🔇 Nyalakan Suara" : "🔊 Matikan Suara"}
-                    </button>
                     <Link
                       to={`/project/${selectedWork.slug}`}
                       className="btn btn--primary"

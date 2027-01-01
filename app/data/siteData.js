@@ -212,7 +212,7 @@ export const worksData = [
     id: 15,
     title: "ARTOTEL × BUMITERRA",
     slug: "ARTOTEL × BUMITERRA",
-    category: "Brand",
+    category: "Documentary",
     image: "/images/ARTL1.jpg",
     video: "/videos/ATL1.mp4",
     description:
@@ -222,7 +222,7 @@ export const worksData = [
     id: 16,
     title: "ARTOTEL × MINDHAVANA",
     slug: "ARTOTEL × MINDHAVANA",
-    category: "Brand",
+    category: "Documentary",
     image: "/images/ARTL2.jpg",
     video: "/videos/ARTL2.mp4",
     description:
