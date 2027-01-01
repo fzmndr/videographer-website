@@ -192,4 +192,20 @@ export const worksData = [
     description:
       "A visual campaign exploring the intersection of technology, lifestyle, and personal expression. Featuring Sarah Tumiwa, this project captures the essence of Vivo through a series of refined visuals, blending contemporary aesthetics with authentic moments and cinematic storytelling.",
   },
+  {
+    id: 14,
+    title: "Artotel Group Leader Summit 2026",
+    slug: "Artotel Group Leader Summit 2026",
+    category: "Brand", // Kategori sesuai filter
+    image: "/images/AGLSTB.jpeg", 
+    video: "/videos/AGLS 1.mp4", // Video Utama (Motorsport 1)
+    description:
+      "A celebration of leadership, vision, and collaboration. Capturing the energy and defining moments of Artotel Group Leader Summit 2026 through a cinematic visual approach, highlighting the people, conversations, and shared aspirations that shape the future of the hospitality industry.",
+    // Ini array untuk menyimpan video sisanya
+    subVideos: [
+      "/videos/AGLS 2.mp4",
+      "/videos/AGLS 3.mp4",
+      "/videos/AGLS MOVIE.mp4"
+    ]
+  },
 ];
