@@ -85,15 +85,13 @@ export default function ProjectDetail() {
           </div>
         )}
 
-        <div className="project-detail__meta">
+        <div
+          className="project-detail__meta"
+          style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}
+        >
           <div className="project-detail__meta-item">
             <span>Category</span>
             <p>{project.category}</p>
-          </div>
-
-          <div className="project-detail__meta-item">
-            <span>Slug</span>
-            <p>{project.slug}</p>
           </div>
 
           <div className="project-detail__meta-item">
