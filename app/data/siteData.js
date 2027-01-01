@@ -208,4 +208,24 @@ export const worksData = [
       "/videos/AGLS MOVIE.mp4"
     ]
   },
+  {
+    id: 15,
+    title: "ARTOTEL × BUMITERRA",
+    slug: "ARTOTEL × BUMITERRA",
+    category: "Brand",
+    image: "/images/ARTL1.jpg",
+    video: "/videos/ATL1.mp4",
+    description:
+      "A creative collaboration bringing together hospitality, culture, and contemporary design. Capturing the unique identity of the collaboration through thoughtful compositions, distinctive details, and a visual narrative that reflects the character of both brands.",
+  },
+  {
+    id: 16,
+    title: "ARTOTEL × MINDHAVANA",
+    slug: "ARTOTEL × MINDHAVANA",
+    category: "Brand",
+    image: "/images/ARTL2.jpg",
+    video: "/videos/ARTL2.mp4",
+    description:
+      "An exploration of contemporary lifestyle and creative expression. Through a cinematic visual approach, this project highlights the atmosphere, details, and distinctive elements of the collaboration, creating a visual story that connects design, experience, and identity.",
+  },
 ];
