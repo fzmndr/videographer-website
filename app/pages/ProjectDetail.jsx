@@ -1,9 +1,16 @@
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { worksData } from "../data/siteData";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
+  const [activeVideo, setActiveVideo] = useState(0);
+
+  // kembali ke Video 1 saat pindah proyek
+  useEffect(() => {
+    setActiveVideo(0);
+  }, [slug]);
 
   const project = worksData.find((item) => item.slug === slug);
 
@@ -19,6 +26,9 @@ export default function ProjectDetail() {
       </section>
     );
   }
+
+  const videos = [project.video, ...(project.subVideos || [])];
+  const videoSrc = videos[activeVideo] || project.video;
 
   return (
     <section className="project-detail section">
@@ -41,16 +51,39 @@ export default function ProjectDetail() {
           transition={{ duration: 0.8, delay: 0.1 }}
         >
           <video
+            key={videoSrc}
+            src={videoSrc}
             className="project-detail__video"
             controls
             playsInline
             preload="auto"
-            poster={project.image || project.img}
+            poster={activeVideo === 0 ? project.image || project.img : undefined}
           >
-            <source src={project.video} type="video/mp4" />
             Browser Anda tidak mendukung video.
           </video>
         </motion.div>
+
+        {videos.length > 1 && (
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: "16px 0" }}>
+            {videos.map((src, idx) => (
+              <button
+                key={src}
+                type="button"
+                onClick={() => setActiveVideo(idx)}
+                style={{
+                  padding: "6px 14px",
+                  borderRadius: 999,
+                  border: "1px solid #fff",
+                  background: idx === activeVideo ? "#fff" : "transparent",
+                  color: idx === activeVideo ? "#000" : "#fff",
+                  cursor: "pointer",
+                }}
+              >
+                Video {idx + 1}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="project-detail__meta">
           <div className="project-detail__meta-item">

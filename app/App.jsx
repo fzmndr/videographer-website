@@ -21,14 +21,12 @@ const Showreel = lazy(() => import("./components/Showreel"));
 const FloatingWhatsApp = lazy(() => import("./components/FloatingWhatsApp"));
 const InstagramPreview = lazy(() => import("./components/InstagramPreview"));
 const QuoteBuilder = lazy(() => import("./components/QuoteBuilder"));
-const AvailabilityCalendar = lazy(() => import("./components/AvailabilityCalendar"));
+// const AvailabilityCalendar = lazy(() => import("./components/AvailabilityCalendar")); //
 
 // Pages (Di-load secara Lazy)
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
 
 function Home({ setIsPreviewOpen }) {
-  const [date, setDate] = useState("");
-
   return (
     <PageTransition>
       <Hero />
@@ -38,8 +36,8 @@ function Home({ setIsPreviewOpen }) {
         <Showreel />
         <About />
         <InstagramPreview />
-        <AvailabilityCalendar onPick={setDate} />
-        <QuoteBuilder date={date} />
+        {/* <AvailabilityCalendar onPick={setDate} /> */}
+        <QuoteBuilder date="" />
         <Contact />
         <FloatingWhatsApp />
       </Suspense>

@@ -19,7 +19,7 @@ export default function Works({ setIsPreviewOpen = () => {} }) {
   
   // State baru untuk menghandle video mana yang sedang diputar di dalam modal (utama atau sub-video)
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
-  const [isMuted, setIsMuted] = useState(true);
+  const mainVideoRef = useRef(null);
   const videoRefs = useRef({});
   const reduceMotion = useReducedMotion();
 
@@ -102,6 +102,21 @@ export default function Works({ setIsPreviewOpen = () => {} }) {
     ? [selectedWork.video, ...(selectedWork.subVideos || [])]
     : [];
   const currentVideoSrc = selectedWork ? currentMediaList[activeMediaIndex] : null;
+
+  useEffect(() => {
+    const video = mainVideoRef.current;
+    if (!video || !currentVideoSrc) return;
+
+    video.muted = false;
+    video.volume = 1;
+    video.play().catch((err) => {
+      // kalau browser memblokir autoplay bersuara, putar tanpa suara
+      if (err.name === "NotAllowedError") {
+        video.muted = true;
+        video.play().catch(() => {});
+      }
+    });
+  }, [currentVideoSrc]);
 
   const headerVariants = {
     hidden: { opacity: 0, y: reduceMotion ? 0 : 20 },
@@ -359,16 +374,15 @@ export default function Works({ setIsPreviewOpen = () => {} }) {
 
                 {/* Main video (menyesuaikan video yang aktif) */}
                 <video
+                  ref={mainVideoRef}
                   key={`main-${currentVideoSrc}`}
                   src={currentVideoSrc}
-                  autoPlay
-                  muted
                   loop={currentMediaList.length === 1}
                   onEnded={() =>
                     setActiveMediaIndex((i) => (i + 1) % currentMediaList.length)
                   }
                   playsInline
-                  preload="metadata"
+                  preload="auto"
                   className="work-preview__video-main"
                 />
 

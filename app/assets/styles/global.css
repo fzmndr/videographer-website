@@ -3178,14 +3178,5 @@ button {
   transform-style: preserve-3d;
   transform: rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg));
   transition: transform 0.15s ease-out;
-  text-shadow:
-    0 1px 0 #d4d4d8,
-    0 2px 0 #b4b4bb,
-    0 3px 0 #94949c,
-    0 4px 0 #74747c,
-    0 5px 0 #54545c,
-    0 8px 14px rgba(255, 255, 255, 0.12);
-}
-@media (prefers-reduced-motion: reduce) {
-  .logo-3d__text { transform: none; transition: none; }
+  text-shadow: none;
 }
