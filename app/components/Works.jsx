@@ -362,8 +362,11 @@ export default function Works({ setIsPreviewOpen = () => {} }) {
                   key={`main-${currentVideoSrc}`}
                   src={currentVideoSrc}
                   autoPlay
-                  muted
-                  loop
+                  muted={isMuted}
+                  loop={currentMediaList.length === 1}
+                  onEnded={() =>
+                    setActiveMediaIndex((i) => (i + 1) % currentMediaList.length)
+                  }
                   playsInline
                   preload="metadata"
                   className="work-preview__video-main"
@@ -393,21 +396,19 @@ export default function Works({ setIsPreviewOpen = () => {} }) {
                         {currentMediaList.map((_, idx) => (
                           <button
                             key={idx}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setActiveMediaIndex(idx);
-                            }}
+                            type="button"
+                            onClick={() => setActiveMediaIndex(idx)}
                             style={{
-                              width: idx === activeMediaIndex ? '24px' : '8px',
-                              height: '8px',
-                              borderRadius: '4px',
-                              backgroundColor: idx === activeMediaIndex ? '#ffffff' : 'rgba(255, 255, 255, 0.4)',
-                              transition: 'all 0.3s ease',
-                              border: 'none',
-                              cursor: 'pointer'
+                              padding: "6px 14px",
+                              borderRadius: 999,
+                              border: "1px solid #fff",
+                              background: idx === activeMediaIndex ? "#fff" : "transparent",
+                              color: idx === activeMediaIndex ? "#000" : "#fff",
+                              cursor: "pointer",
                             }}
-                            aria-label={`Lihat video ${idx + 1}`}
-                          />
+                          >
+                            Video {idx + 1}
+                          </button>
                         ))}
                       </div>
                     )}
