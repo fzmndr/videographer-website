@@ -228,4 +228,14 @@ export const worksData = [
     description:
       "An exploration of contemporary lifestyle and creative expression. Through a cinematic visual approach, this project highlights the atmosphere, details, and distinctive elements of the collaboration, creating a visual story that connects design, experience, and identity.",
   },
+  {
+    id: 17,
+    title: "ARTOTEL GELORA SENAYAN — NEW YEAR CELEBRATION 2027",
+    slug: "ARTOTEL GELORA SENAYAN — NEW YEAR CELEBRATION 2027",
+    category: "Documentary",
+    image: "/images/ARTL NEW YEAR.jpg",
+    video: "/videos/ARTL NEW YEAR.mp4",
+    description:
+      "A celebration of new beginnings, brought to life through an evening of vibrant energy, meaningful moments, and unforgettable experiences. Capturing the spirit of welcoming 2027 at ARTOTEL Gelora Senayan through a cinematic visual narrative.",
+  },
 ];
