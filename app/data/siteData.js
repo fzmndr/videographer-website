@@ -196,7 +196,7 @@ export const worksData = [
     id: 14,
     title: "Artotel Group Leader Summit 2026",
     slug: "Artotel Group Leader Summit 2026",
-    category: "Brand", // Kategori sesuai filter
+    category: "Campaign", // Kategori sesuai filter
     image: "/images/AGLSTB.jpeg", 
     video: "/videos/AGLS 1.mp4", // Video Utama (Motorsport 1)
     description:
